@@ -5,11 +5,14 @@
   programs.neovim = {
     enable = true;
     defaultEditor = true;
+    extraPackages = with pkgs; [
+      tree-sitter
+      gcc
+      git
+      nodejs
+    ];
     plugins = with pkgs.vimPlugins; [
-      lazygit-nvim
-      treesitter-modules-nvim
-      blink-cmp
-      fzf-lua
+      LazyVim
     ];
   };
 }
