@@ -20,7 +20,7 @@
       configurationLimit = 5;
     };
 
-    canTouchEfiVariables = true;
+    efi.canTouchEfiVariables = true;
   };
 
   networking = {
