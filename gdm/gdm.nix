@@ -1,13 +1,15 @@
 {
-  services.xserver.enable = true; # X11 windowing system
-  services.displayManager.gdm.enable = true;
-  services.displayManager.autoLogin.enable = false;
+  services = {
+    xserver.enable = true;
+    displayManager = {
+      defaultSession = "gnome";
+      gdm.enable = true;
+      autoLogin.enable = false;
+    };
+  };
 
   imports = [
     ./gnome/gnome.nix
-    # ./hyprland/hyprland.nix
-    # ./niri/niri.nix
+    ./hyprland/hyprland.nix
   ];
-
-  services.displayManager.defaultSession = "gnome";
 }

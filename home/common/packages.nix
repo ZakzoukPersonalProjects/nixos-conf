@@ -4,7 +4,6 @@
   home.packages = with pkgs; [
     gparted
     zig
-    kitty
     gtk3
     util-linux
     fastfetch

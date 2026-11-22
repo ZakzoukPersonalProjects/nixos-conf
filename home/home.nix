@@ -5,9 +5,12 @@
     <home-manager/nixos>
     ./users/users.nix
   ];
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.sharedModules = [
-    ./common/common.nix
-  ];
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    sharedModules = [
+      ./common/common.nix
+    ];
+    backupFileExtension = "bak";
+  };
 }

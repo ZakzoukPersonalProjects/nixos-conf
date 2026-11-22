@@ -10,9 +10,10 @@
       ./packages.nix
     ];
 
-    home.username = "zakzouk";
-    home.homeDirectory = "/home/zakzouk";
-
-    home.stateVersion = "26.05";
+    home = {
+      username = "zakzouk";
+      homeDirectory = "/home/zakzouk";
+      stateVersion = "26.05";
+    };
   };
 }

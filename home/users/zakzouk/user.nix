@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   users.users.zakzouk = {
     isNormalUser = true;

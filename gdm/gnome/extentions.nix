@@ -1,4 +1,4 @@
-{pkgs, lib, ...}:
+{ pkgs, lib, ... }:
 
 {
   environment.systemPackages = with pkgs.gnomeExtensions; [
@@ -19,6 +19,8 @@
 
   # https://github.com/GSConnect/gnome-shell-extension-gsconnect/wiki/Help#firewall-configuration
   # gsconnect : enable ports from range 1716:1764
-  networking.firewall.allowedTCPPorts = lib.range 1716 1764;
-  networking.firewall.allowedUDPPorts = lib.range 1716 1764;
+  networking.firewall = {
+    allowedTCPPorts = lib.range 1716 1764;
+    allowedUDPPorts = lib.range 1716 1764;
+  };
 }
