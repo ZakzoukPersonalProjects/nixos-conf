@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ ... }:
+{ config, ... }:
 
 {
   imports = [
@@ -29,7 +29,6 @@
     # Configure network connections interactively with nmcli or nmtui.
     networkmanager.enable = true;
   };
-
   # Set your time zone.
   time.timeZone = "Europe/Paris";
 
@@ -72,6 +71,17 @@
   # List services that you want to enable:
 
   # Open ports in the firewall.
+  services.tailscale.enable = true;
+
+  networking.firewall = {
+    enable = true;
+    # Always allow traffic coming from your Tailscale network
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    # Allow Tailscale's UDP port through the firewall
+    allowedUDPPorts = [ config.services.tailscale.port ];
+    # Keep your Ethernet-sharing port trusted if you still use it
+    # trustedInterfaces = [ config.services.tailscale.interfaceName "eno1" ];
+  };
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
@@ -99,7 +109,7 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
   nix.settings.experimental-features = [
     "nix-command"

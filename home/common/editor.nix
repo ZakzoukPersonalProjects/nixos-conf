@@ -5,7 +5,7 @@
     enable = true;
     defaultEditor = true;
     initLua = ''
-    	require("config.lazy")
+      	require("config.lazy")
     '';
     extraPackages = with pkgs; [
       tree-sitter
@@ -19,6 +19,7 @@
     ];
     plugins = with pkgs.vimPlugins; [
       LazyVim
+      neogit
     ];
   };
 }
